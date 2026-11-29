@@ -1,8 +1,8 @@
 """
 Offline Local Training & Evaluation Script
-Course: Deep Learning (Semester 9)
+Course: Deep Learning
 Project: Molecular Property Prediction (BBBP)
-Models: Kernel SVM (Ch 7) vs. Graph Convolutional Network (Ch 2) vs. ChemBERTa Transformer
+Models: Kernel SVM vs. Graph Convolutional Network vs. ChemBERTa Transformer
 """
 
 import os
@@ -78,7 +78,7 @@ val_df = val_df.reset_index(drop=True)
 test_df = test_df.reset_index(drop=True)
 print(f"Dataset Splits: Train={len(train_df)}, Val={len(val_df)}, Test={len(test_df)}")
 
-# 3. Model 1: Classical Machine Learning (Kernel SVM - Chapter 7)
+# 3. Model 1: Classical Machine Learning (Kernel SVM)
 print(f"\n[1/3] Training Classical ML Baseline (Kernel SVM & Random Forest)...")
 def smiles_to_fps(smiles_list):
     fps = []
@@ -108,7 +108,7 @@ rf_preds = (rf_probs >= 0.5).astype(int)
 print(f"   SVM (RBF Kernel) -> ROC-AUC: {roc_auc_score(y_test, svm_probs):.4f} | F1: {f1_score(y_test, svm_preds):.4f} | Acc: {accuracy_score(y_test, svm_preds):.4f}")
 print(f"   Random Forest    -> ROC-AUC: {roc_auc_score(y_test, rf_probs):.4f} | F1: {f1_score(y_test, rf_preds):.4f} | Acc: {accuracy_score(y_test, rf_preds):.4f}")
 
-# 4. Model 2: Graph Convolutional Network (Chapter 2)
+# 4. Model 2: Graph Convolutional Network
 print(f"\n[2/3] Building Molecular Graphs & Training GCN...")
 ALLOWED_ATOMS = ['C', 'N', 'O', 'S', 'F', 'Si', 'P', 'Cl', 'Br', 'I', 'B', 'Unknown']
 HYBRIDIZATIONS = [Chem.rdchem.HybridizationType.SP, Chem.rdchem.HybridizationType.SP2,
@@ -260,7 +260,7 @@ fig, axes = plt.subplots(1, 2, figsize=(15, 5))
 for name, probs in [
     ('Kernel SVM (RBF)', svm_probs),
     ('Random Forest', rf_probs),
-    ('GCN (Graph Conv - Ch 2)', gcn_probs),
+    ('GCN (Graph Conv)', gcn_probs),
     ('ChemBERTa (Transformer)', cb_probs)
 ]:
     fpr, tpr, _ = roc_curve(y_test, probs)
@@ -293,8 +293,8 @@ print(f"   Saved: {roc_path}")
 # Plot 3: Confusion Matrices
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))
 cms = [
-    ('Kernel SVM (Ch 7)', confusion_matrix(y_test, svm_preds)),
-    ('GCN (Ch 2)', confusion_matrix(y_test, gcn_preds)),
+    ('Kernel SVM', confusion_matrix(y_test, svm_preds)),
+    ('GCN', confusion_matrix(y_test, gcn_preds)),
     ('ChemBERTa Transformer', confusion_matrix(y_test, cb_preds))
 ]
 for ax, (title, cm) in zip(axes, cms):
