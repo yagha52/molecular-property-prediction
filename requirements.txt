@@ -1,0 +1,20 @@
+# Core Scientific & Data Processing
+numpy<2.0
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+
+# Chemistry & Molecular Informatics
+rdkit
+
+# Deep Learning (Graph Neural Networks & Transformers)
+torch_geometric
+transformers
+datasets
+evaluate
+accelerate
+
+# Interactive Web Application
+streamlit
