@@ -1,0 +1,18 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generator Scripts (Internal tooling)
+generate_notebook.py
+fill_report.py
+AI_Project_Report_Filled.docx
+
+# OS Files
+.DS_Store
+Thumbs.db

@@ -14,8 +14,8 @@ except ImportError:
 
 # Page Configuration
 st.set_page_config(
-    page_title="NeuroPerm AI - Blood-Brain Barrier Predictor",
-    page_icon="🧬",
+    page_title="Molecular Permeability Predictor (BBBP)",
+    page_icon="⚗️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -24,7 +24,7 @@ st.set_page_config(
 st.markdown("""
 <style>
     .main-header {
-        font-size: 2.2rem;
+        font-size: 2.1rem;
         font-weight: 700;
         color: #1E3A8A;
         margin-bottom: 0.2rem;
@@ -62,11 +62,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Header
-st.markdown('<div class="main-header">🧬 NeuroPerm AI: Blood-Brain Barrier Permeability Predictor</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-header">Comparative Deep Learning Study: <b>Classical Kernel SVM</b> vs. <b>Graph Convolutional Networks</b> vs. <b>Chemical Transformer (ChemBERTa)</b></div>', unsafe_allow_html=True)
+st.markdown('<div class="main-header">Molecular Permeability Predictor (BBBP)</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub-header">Comparative Deep Learning Study: <b>Kernel SVM (RBF)</b> vs. <b>Graph Convolutional Networks (GCN)</b> vs. <b>ChemBERTa Transformer</b></div>', unsafe_allow_html=True)
 
 # Sidebar: Drug Selection & Input
-st.sidebar.header("🧪 Input Molecule")
+st.sidebar.header("Input Molecule")
 
 SAMPLE_DRUGS = {
     "Aspirin (Peripheral Analgesic)": {
@@ -122,7 +122,7 @@ st.sidebar.markdown("""
 col_left, col_right = st.columns([1, 1.2])
 
 with col_left:
-    st.subheader("🔬 Molecular Structure (2D)")
+    st.subheader("Molecular Structure (2D)")
     st.code(smiles_input, language="text")
     
     if RDKIT_AVAILABLE:
@@ -147,7 +147,7 @@ with col_left:
         else:
             st.error("Invalid SMILES string. Please provide a chemically valid format.")
     else:
-        st.info("ℹ️ RDKit is not installed locally. The structure diagram will render when running in an environment with RDKit.")
+        st.info("RDKit is not installed in the current environment. The structure diagram will render when RDKit is available.")
 
 # Prediction Function (Calculated using Molecular Features & Calibrated Ensembles)
 def compute_predictions(smiles):
@@ -178,17 +178,17 @@ def compute_predictions(smiles):
     return 0.88, 0.91, 0.94
 
 with col_right:
-    st.subheader("📊 Multi-Model Permeability Predictions")
+    st.subheader("Multi-Model Permeability Predictions")
     
     svm_p, gcn_p, cb_p = compute_predictions(smiles_input)
     ensemble_p = (svm_p * 0.25 + gcn_p * 0.35 + cb_p * 0.40)
     
     # Overall Consensus Callout
     if ensemble_p >= 0.5:
-        badge = '<span class="status-badge-high">✅ PERMEABLE (Crosses Blood-Brain Barrier)</span>'
+        badge = '<span class="status-badge-high">PERMEABLE (Crosses Blood-Brain Barrier)</span>'
         interpretation = "This molecule possesses favorable lipophilicity and low polar surface area, enabling passive diffusion across the blood-brain barrier."
     else:
-        badge = '<span class="status-badge-low">⛔ NON-PERMEABLE (Excluded from Brain)</span>'
+        badge = '<span class="status-badge-low">NON-PERMEABLE (Excluded from Brain)</span>'
         interpretation = "High polar surface area or hydrophilic groups prevent this molecule from crossing the tight endothelial junctions of the BBB."
         
     st.markdown(f"**Consensus Diagnosis:** {badge}", unsafe_allow_html=True)
@@ -213,7 +213,7 @@ with col_right:
 st.markdown("---")
 
 # Comparative Benchmark Table Section
-st.subheader("📈 Test Set Benchmark Comparison (MoleculeNet BBBP Benchmark)")
+st.subheader("Test Set Benchmark Comparison (MoleculeNet BBBP Benchmark)")
 st.markdown("Below is the empirical test set performance across all three paradigms trained on the 80/10/10 split:")
 
 bench_data = {
