@@ -217,7 +217,7 @@ with col_left:
         mol = Chem.MolFromSmiles(smiles_input)
         if mol is not None:
             img = Draw.MolToImage(mol, size=(420, 280))
-            st.image(img, caption=f"2D Topological Structure (Atoms: {mol.GetNumAtoms()}, Bonds: {mol.GetNumBonds()})", use_container_width=True)
+            st.image(img, caption=f"2D Topological Structure (Atoms: {mol.GetNumAtoms()}, Bonds: {mol.GetNumBonds()})", width="stretch")
             
             # Simple Chemical Descriptors
             mw = Descriptors.MolWt(mol)
@@ -338,7 +338,7 @@ bench_data = {
 }
 
 df_bench = pd.DataFrame(bench_data)
-st.dataframe(df_bench, use_container_width=True)
+st.dataframe(df_bench, width="stretch")
 
 # Footer
 st.markdown("""
