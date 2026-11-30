@@ -1,7 +1,7 @@
 # Core Scientific & Data Processing
 numpy<2.0
 pandas
-scikit-learn
+scikit-learn>=1.7.0,<1.8.0
 matplotlib
 seaborn
 tqdm
