@@ -15,7 +15,6 @@ except ImportError:
 # Page Configuration
 st.set_page_config(
     page_title="Molecular Permeability Predictor (BBBP)",
-    page_icon="⚗️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
